@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Feedback Portal</title>
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Reset */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #1c92d2, #f2fcfe);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    overflow: hidden;
+  }
+
+  /* Animated gradient */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating feedback icons (particles) */
+  .particle {
+    position: absolute;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.15);
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    20% { opacity: 0.4; }
+    80% { opacity: 0.4; }
+    to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+  }
+
+  /* Center glass box */
+  .center-box {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 750px;
+    margin: 0 auto;
+    top: 50%;
+    transform: translateY(-50%) scale(0.95);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+    color: #fff;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(-50%) scale(1); }
+  }
+
+  h1 {
+    margin-bottom: 30px;
+    font-size: 2.3rem;
+    font-weight: bold;
+    color: #fdfdfd;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+
+  /* Buttons */
+  .button-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .btn {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.35s ease;
+    backdrop-filter: blur(5px);
+  }
+
+  .btn i {
+    font-size: 1.2rem;
+  }
+
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-4px) scale(1.07);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+
+  /* Back to Dashboard */
+  .back-btn {
+    margin-top: 28px;
+    background: rgba(46, 204, 113, 0.25);
+    border-color: rgba(46, 204, 113, 0.5);
+  }
+
+  .back-btn:hover {
+    background: rgba(46, 204, 113, 0.4);
+  }
+
+  @media (max-width: 650px) {
+    .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Feedback particles (floating icons) -->
+<div id="particles"></div>
+
+<!-- Dashboard Box -->
+<div class="center-box">
+  <h1>📋 Hostel Feedback Portal</h1>
+  <div class="button-container">
+    <a class="btn" href="facilities.html"><i class="fas fa-building"></i>Facilities</a>
+    <a class="btn" href="staff_services.html"><i class="fas fa-user-tie"></i>Staff & Services</a>
+    <a class="btn" href="food.html"><i class="fas fa-utensils"></i>Food Quality</a>
+    <a class="btn" href="discipline.html"><i class="fas fa-gavel"></i>Discipline</a>
+    <a class="btn" href="extracurricular.html"><i class="fas fa-futbol"></i>Extracurricular</a>
+    <a class="btn" href="overall.html"><i class="fas fa-star"></i>Overall</a>
+  </div>
+  <a class="btn back-btn" href="dashboard.html"><i class="fas fa-arrow-left"></i>Back to Dashboard</a>
+</div>
+
+<script>
+  // Generate floating feedback icons
+  const icons = ["fa-building","fa-user-tie","fa-utensils","fa-gavel","fa-futbol","fa-star","fa-comments","fa-smile","fa-book"];
+  const particles = document.getElementById('particles');
+  for(let i=0; i<25; i++){
+    const p = document.createElement('i');
+    p.classList.add('fas', icons[Math.floor(Math.random()*icons.length)], 'particle');
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.fontSize = (Math.random()*20 + 15) + 'px';
+    p.style.animationDuration = (Math.random()*15 + 10) + 's';
+    p.style.animationDelay = Math.random()*20 + 's';
+    particles.appendChild(p);
+  }
+</script>
+
+</body>
+</html>

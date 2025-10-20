@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stake Style Payment Animation</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Toast Container */
+    .toast {
+      position: fixed;
+      bottom: -200px;
+      right: 20px;
+      background: #1c1c1c;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      width: 280px;
+      text-align: center;
+      color: white;
+      opacity: 0;
+      transform: scale(0.8);
+      z-index: 2000;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast.show {
+      bottom: 30px;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Loader (Stake style circle) */
+    .loader {
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid #00ff88;
+      border-radius: 50%;
+      width: 70px;
+      height: 70px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Success Circle */
+    .checkmark {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 15px;
+      background: #28a745;
+      position: relative;
+      animation: pop 0.4s ease forwards;
+    }
+
+    .checkmark i {
+      color: white;
+      font-size: 36px;
+      opacity: 0;
+      animation: fadeInCheck 0.4s ease 0.3s forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      80% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeInCheck {
+      from { opacity: 0; transform: scale(0.5); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .toast h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .toast p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <button onclick="paymentDone()">Confirm Payment</button>
+
+  <!-- Toast -->
+  <div id="paymentToast" class="toast">
+    <!-- Dynamic content goes here -->
+    <div id="toastContent"></div>
+    <h3 id="toastTitle">Processing Payment...</h3>
+    <p id="toastMsg">Please wait</p>
+  </div>
+
+  <script>
+    function paymentDone() {
+      const toast = document.getElementById("paymentToast");
+      const content = document.getElementById("toastContent");
+      const title = document.getElementById("toastTitle");
+      const msg = document.getElementById("toastMsg");
+
+      // Show toast with loader
+      content.innerHTML = '<div class="loader"></div>';
+      title.innerText = "Processing Payment...";
+      msg.innerText = "Please wait";
+      toast.classList.add("show");
+
+      // After 3 seconds, show success
+      setTimeout(() => {
+        content.innerHTML = '<div class="checkmark"><i class="fa-solid fa-check"></i></div>';
+        title.innerText = "Payment Successful!";
+        msg.innerText = "Your transaction has been completed.";
+      }, 3000);
+
+      // Hide after 6 seconds
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 6000);
+    }
+  </script>
+
+</body>
+</html>

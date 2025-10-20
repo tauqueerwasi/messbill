@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>View Hostel Inventory</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(-45deg, #28313b, #485563, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    margin: 0; padding: 0;
+    color: #fff;
+  }
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .container {
+    background: rgba(255,255,255,0.1);
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 900px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #ffdd57;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+  }
+  th {
+    background: rgba(255, 221, 87, 0.8);
+    color: #222;
+  }
+  tr:nth-child(even) {
+    background: rgba(255,255,255,0.05);
+  }
+
+  .total-box {
+    text-align: right;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 15px;
+    border-top: 2px solid #ffdd57;
+    background: rgba(0,0,0,0.3);
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 10px;
+    background: #28a745;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  .btn:hover {
+    background: #1e7e34;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1><i class="fas fa-boxes"></i> Hostel Inventory Receipt</h1>
+
+    <table id="inventoryTable">
+      <thead>
+        <tr>
+          <th>Item Name</th>
+          <th>Quantity</th>
+          <th>Price per Unit (₹)</th>
+          <th>Total (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Items will be added dynamically -->
+      </tbody>
+    </table>
+
+    <div class="total-box">
+      Grand Total: ₹<span id="grandTotal">0</span>
+    </div>
+
+    <a class="btn" href="inventory.html"><i class="fas fa-arrow-left"></i> Back</a>
+  </div>
+
+<script>
+  // Example inventory data (in real use, this can come from localStorage, DB, or API)
+  const inventory = [
+    { name: "Rice", quantity: 50, price: 40 },
+    { name: "Wheat Flour", quantity: 30, price: 35 },
+    { name: "Oil (L)", quantity: 20, price: 120 },
+    { name: "Sugar", quantity: 25, price: 45 }
+  ];
+
+  const tableBody = document.querySelector("#inventoryTable tbody");
+  const grandTotalEl = document.getElementById("grandTotal");
+  let grandTotal = 0;
+
+  inventory.forEach(item => {
+    const row = document.createElement("tr");
+    const total = item.quantity * item.price;
+    grandTotal += total;
+
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>${item.quantity}</td>
+      <td>₹${item.price}</td>
+      <td>₹${total}</td>
+    `;
+    tableBody.appendChild(row);
+  });
+
+  grandTotalEl.textContent = grandTotal;
+</script>
+</body>
+</html>

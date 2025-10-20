@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Student Portal</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body, html {
+    margin:0; padding:0; height:100%; font-family:"Segoe UI", Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1400&q=80") no-repeat center center/cover;
+    position: relative;
+    color: #fff;
+  }
+
+  body::before {
+    content:""; position:absolute; top:0; left:0; right:0; bottom:0;
+    background: rgba(0,0,0,0.6); z-index:0;
+  }
+
+  /* Floating engineering icons */
+  .floating-icon {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255,255,255,0.7);
+    animation: floatAnim 10s infinite;
+    z-index: 0;
+  }
+
+  @keyframes floatAnim {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+    50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+    100% { transform: translateY(0) rotate(360deg); opacity: 0.7; }
+  }
+
+  .container { 
+    position:relative; z-index:1; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;
+  }
+
+  .box {
+    background: rgba(255,255,255,0.95); padding:40px; border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.25); text-align:center; max-width:450px; width:100%;
+    animation: fadeIn 0.5s ease;
+    color: #222;
+  }
+
+  .box h1 {
+    margin-bottom:20px; font-size:28px; font-weight:bold; color:#222; border-bottom:2px solid #ddd; padding-bottom:10px;
+  }
+
+  .buttons, .submenu, .students { display:flex; flex-direction:column; align-items:center; gap:15px; margin-top:20px; }
+
+  button {
+    width: 100%; max-width: 250px; padding:12px 24px; border:none; border-radius:8px;
+    background: linear-gradient(135deg, #0077ff, #00c6ff); color:white; font-size:16px; cursor:pointer; font-weight:500;
+    transition: all 0.3s; box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  button i {
+    margin-right:8px; transition: transform 0.3s;
+  }
+
+  button:hover { 
+    transform:translateY(-3px); 
+    box-shadow:0 6px 15px rgba(0,0,0,0.25); 
+    background: linear-gradient(135deg, #005dc1, #0096c7);
+  }
+
+  button:hover i {
+    transform: translateY(-3px) rotate(10deg);
+  }
+
+  .back-btn {
+    background: linear-gradient(135deg, #ff4444, #ff6b6b);
+    padding:10px 20px;
+    margin-top:20px;
+    font-size:15px;
+    width:auto;
+    min-width:150px;
+  }
+
+  .back-btn:hover { background: linear-gradient(135deg, #cc0000, #e63946); }
+
+  .hidden { display:none; }
+
+  .students-list { margin-top:20px; width:100%; }
+  .students-list ul { list-style:none; padding:0; margin:0; width:100%; }
+  .students-list li {
+    margin-bottom:8px; padding:12px 15px; background:#f9f9f9; border-radius:6px; text-align:left; font-size:15px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1); transition: background 0.3s;
+  }
+  .students-list li:hover { background:#eef6ff; }
+
+  @keyframes fadeIn { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+</style>
+</head>
+<body>
+
+<!-- Floating engineering icons -->
+<i class="fas fa-cogs floating-icon" style="top:10%; left:15%; animation-duration:12s;"></i>
+<i class="fas fa-microchip floating-icon" style="top:30%; left:70%; animation-duration:15s;"></i>
+<i class="fas fa-robot floating-icon" style="top:50%; left:40%; animation-duration:18s;"></i>
+<i class="fas fa-laptop-code floating-icon" style="top:70%; left:20%; animation-duration:20s;"></i>
+<i class="fas fa-project-diagram floating-icon" style="top:80%; left:60%; animation-duration:14s;"></i>
+
+<div class="container">
+  <!-- Main Menu -->
+  <div class="box" id="mainMenu">
+    <h1>College Student Portal</h1>
+    <p>Select a course to continue:</p>
+    <div class="buttons">
+      <button onclick="openCourse('btech')"><i class="fas fa-laptop-code"></i> B.Tech</button>
+      <button onclick="openCourse('bca')"><i class="fas fa-code"></i> BCA</button>
+      <button onclick="openCourse('mca')"><i class="fas fa-database"></i> MCA</button>
+      <button onclick="openCourse('bba')"><i class="fas fa-briefcase"></i> BBA</button>
+      <button onclick="openCourse('bcom')"><i class="fas fa-chart-line"></i> B.Com</button>
+      <button class="back-btn" onclick="goToDashboard()"><i class="fas fa-arrow-left"></i> Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Branch Menu for B.Tech -->
+  <div class="box hidden" id="branchBox">
+    <h1 id="branchTitle">B.Tech - Select Branch</h1>
+    <div class="submenu" id="branchMenu"></div>
+    <button class="back-btn" onclick="goBackToMain()">⬅ Back</button>
+  </div>
+
+  <!-- Submenu -->
+  <div class="box hidden" id="submenuBox">
+    <h1 id="courseTitle"></h1>
+    <p>Select a year:</p>
+    <div class="submenu" id="submenu"></div>
+    <button class="back-btn" onclick="goBackToPrevious()">⬅ Back</button>
+  </div>
+
+  <!-- Student List -->
+  <div class="box hidden" id="studentBox">
+    <h1 id="studentTitle"></h1>
+    <div class="students-list" id="studentList"></div>
+    <button class="back-btn" onclick="goBackToSubmenu()">⬅ Back</button>
+  </div>
+</div>
+
+<script>
+const data = {
+  btech: {
+    CSE: { "1st Year":[{name:"Amit",hostel:"A",room:"101"},{name:"Rohit",hostel:"A",room:"102"}],
+           "2nd Year":[{name:"Afzal",hostel:"B",room:"201"},{name:"Shadan",hostel:"B",room:"202"}],
+           "3rd Year":[{name:"Karan",hostel:"C",room:"301"},{name:"Divya",hostel:"C",room:"302"}],
+           "4th Year":[{name:"Neha",hostel:"D",room:"401"},{name:"Vikram",hostel:"D",room:"402"}] },
+    ECE: { "1st Year":[{name:"Rahul",hostel:"B",room:"103"},{name:"Anjali",hostel:"B",room:"104"}],
+           "2nd Year":[{name:"Tauqueer",hostel:"C",room:"203"},{name:"Dipak",hostel:"C",room:"204"}],
+           "3rd Year":[{name:"Vivek",hostel:"D",room:"303"},{name:"Pooja",hostel:"D",room:"304"}],
+           "4th Year":[{name:"Aditya",hostel:"A",room:"403"},{name:"Neha",hostel:"A",room:"404"}] },
+    ME:  { "1st Year":[{name:"Manoj",hostel:"C",room:"105"},{name:"Ishita",hostel:"C",room:"106"}],
+           "2nd Year":[{name:"Raj",hostel:"D",room:"205"},{name:"Tanya",hostel:"D",room:"206"}],
+           "3rd Year":[{name:"Kunal",hostel:"A",room:"305"},{name:"Meera",hostel:"A",room:"306"}],
+           "4th Year":[{name:"Rohit",hostel:"B",room:"405"},{name:"Ruchi",hostel:"B",room:"406"}] }
+  },
+  bca: { "1st Year":[{name:"Ritika",hostel:"A",room:"107"},{name:"Sahil",hostel:"A",room:"108"}],
+         "2nd Year":[{name:"Pooja",hostel:"B",room:"207"},{name:"Aditya",hostel:"B",room:"208"}],
+         "3rd Year":[{name:"Vivek",hostel:"C",room:"307"},{name:"Nisha",hostel:"C",room:"308"}] },
+  mca: { "1st Year":[{name:"Deepak",hostel:"A",room:"109"},{name:"Anjali",hostel:"A",room:"110"}],
+         "2nd Year":[{name:"Suman",hostel:"B",room:"209"},{name:"Ashish",hostel:"B",room:"210"}] },
+  bba: { "1st Year":[{name:"Meera",hostel:"C",room:"309"},{name:"Kunal",hostel:"C",room:"310"}],
+         "2nd Year":[{name:"Tanya",hostel:"D",room:"211"},{name:"Raj",hostel:"D",room:"212"}],
+         "3rd Year":[{name:"Ishita",hostel:"A",room:"311"},{name:"Manoj",hostel:"A",room:"312"}] },
+  bcom: { "1st Year":[{name:"Saurav",hostel:"B",room:"213"},{name:"Ruchi",hostel:"B",room:"214"}],
+          "2nd Year":[{name:"Alok",hostel:"C",room:"313"},{name:"Sneha",hostel:"C",room:"314"}],
+          "3rd Year":[{name:"Kiran",hostel:"D",room:"415"},{name:"Rohit",hostel:"D",room:"416"}] }
+};
+
+const branchIcons = { CSE:"fas fa-laptop-code", ECE:"fas fa-microchip", ME:"fas fa-cogs" };
+
+let currentCourse="", currentBranch="";
+
+function openCourse(course){
+  currentCourse = course;
+  if(course==="btech"){
+    document.getElementById("mainMenu").classList.add("hidden");
+    document.getElementById("branchBox").classList.remove("hidden");
+    const branchMenu = document.getElementById("branchMenu");
+    branchMenu.innerHTML = "";
+    Object.keys(data.btech).forEach(branch=>{
+      const btn=document.createElement("button"); 
+      btn.innerHTML = `<i class="${branchIcons[branch]}"></i> ${branch}`;
+      btn.onclick = ()=>openBranch(branch);
+      branchMenu.appendChild(btn);
+    });
+  } else {
+    document.getElementById("mainMenu").classList.add("hidden");
+    document.getElementById("submenuBox").classList.remove("hidden");
+    showYears(course);
+  }
+}
+
+function openBranch(branch){ 
+  currentBranch = branch; 
+  document.getElementById("branchBox").classList.add("hidden"); 
+  document.getElementById("submenuBox").classList.remove("hidden"); 
+  showYears("btech"); 
+}
+
+function showYears(course){
+  document.getElementById("courseTitle").innerText = course.toUpperCase() + (course==="btech"?" - "+currentBranch:"");
+  const submenuDiv=document.getElementById("submenu"); submenuDiv.innerHTML="";
+  const years = course==="btech"?Object.keys(data[course][currentBranch]):Object.keys(data[course]);
+  years.forEach(year=>{
+    const btn=document.createElement("button"); 
+    btn.innerText = year; 
+    btn.onclick = ()=>openStudents(course,year); 
+    submenuDiv.appendChild(btn); 
+  });
+}
+
+function openStudents(course,year){
+  document.getElementById("submenuBox").classList.add("hidden"); 
+  document.getElementById("studentBox").classList.remove("hidden");
+  let students = course==="btech"?data[course][currentBranch][year]:data[course][year];
+  document.getElementById("studentTitle").innerText = course.toUpperCase() + (course==="btech"?" - "+currentBranch:"")+" - "+year;
+  document.getElementById("studentList").innerHTML = "<ul>"+students.map(s=>`<li>${s.name} — Hostel: ${s.hostel} — Room: ${s.room}</li>`).join("")+"</ul>";
+}
+
+function goBackToMain(){ 
+  document.getElementById("branchBox").classList.add("hidden"); 
+  document.getElementById("submenuBox").classList.add("hidden"); 
+  document.getElementById("mainMenu").classList.remove("hidden"); 
+}
+
+function goBackToPrevious(){ 
+  if(currentCourse==="btech"){ 
+    document.getElementById("submenuBox").classList.add("hidden"); 
+    document.getElementById("branchBox").classList.remove("hidden"); 
+  } else { goBackToMain(); } 
+}
+
+function goBackToSubmenu(){ 
+  document.getElementById("studentBox").classList.add("hidden"); 
+  document.getElementById("submenuBox").classList.remove("hidden"); 
+}
+
+function goToDashboard(){
+  window.location.href = "dashboard.html";
+}
+</script>
+</body>
+</html>

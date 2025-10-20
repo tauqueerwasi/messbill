@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Student Portal - Hostel Mess Bill</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+<style>
+body, html {
+  margin:0; padding:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  overflow-x:hidden;
+}
+body::before {
+  content:"";
+  position:fixed; top:0; left:0; right:0; bottom:0;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+              url("pic.4.jpg") no-repeat center center/cover;
+  z-index:0;
+}
+.container { position:relative; z-index:2; padding:20px; }
+.card {
+  border-radius:15px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+  overflow:hidden;
+  background:rgba(255,255,255,0.95);
+  color:#222;
+  animation:fadeIn 1s ease forwards;
+}
+@keyframes fadeIn { from{opacity:0; transform:translateY(50px);} to{opacity:1; transform:translateY(0);} }
+.card-header {
+  background:linear-gradient(135deg,#343a40,#6c757d);
+  color:white;
+  text-shadow:1px 1px 2px rgba(0,0,0,0.5);
+}
+.table thead th {
+  background:linear-gradient(135deg,#343a40,#6c757d);
+  color:white;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+.table tbody tr:hover {
+  background: rgba(255,221,87,0.15);
+  transform: scale(1.01);
+}
+input, select { border-radius:10px !important; }
+input:focus, select:focus {
+  box-shadow:0 0 10px rgba(255,221,87,0.4) !important;
+  border-color:#ffc107 !important;
+}
+.btn {
+  border-radius:25px;
+  font-weight:500;
+  transition:0.3s;
+}
+.btn:hover {
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(255,221,87,0.5);
+}
+.btn-warning {
+  background:linear-gradient(135deg,#ff944d,#ff6b6b);
+  color:white; border:none;
+}
+.btn-warning:hover { background:linear-gradient(135deg,#e65c00,#cc0000); }
+
+/* ✅ Success Popup */
+#success-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+#success-popup.active { opacity: 1; visibility: visible; }
+.popup-box {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  width: 90%; max-width: 320px;
+  animation: scaleIn 0.4s ease forwards;
+}
+@keyframes scaleIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.checkmark {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  background: #4BB543;
+  margin-bottom: 20px;
+}
+.checkmark::after {
+  content: "";
+  position: absolute;
+  left: 22px; top: 40px;
+  width: 20px; height: 40px;
+  border: solid white;
+  border-width: 0 6px 6px 0;
+  transform: rotate(45deg);
+  animation: draw 0.5s ease forwards;
+}
+@keyframes draw { from { width: 0; height: 0; opacity: 0; } to { width: 20px; height: 40px; opacity: 1; } }
+
+/* 📱 Responsive Fixes */
+@media (max-width: 768px) {
+  .card { padding:15px; }
+  .btn { font-size:14px; padding:8px 12px; }
+  .input-group-text { font-size: 12px; }
+}
+@media (max-width: 576px) {
+  .card-header h2 { font-size:18px; }
+  .btn { width:100%; margin-bottom:10px; }
+  .table th, .table td { font-size:12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header text-center">
+      <h2><i class="fa-solid fa-receipt"></i> Hostel Mess Bill</h2>
+    </div>
+    <div class="card-body">
+      <!-- Back -->
+      <div class="text-right mb-3">
+        <button class="btn btn-warning" id="btn-dashboard">
+          <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </button>
+      </div>
+
+      <!-- Selectors -->
+      <div class="form-row mb-3">
+        <div class="form-group col-md-4 col-12">
+          <select id="course" class="form-control">
+            <option value="">Select Course</option>
+            <option value="btech">B.Tech</option>
+            <option value="bca">BCA</option>
+            <option value="mca">MCA</option>
+            <option value="bba">BBA</option>
+            <option value="bcom">B.Com</option>
+          </select>
+        </div>
+        <div class="form-group col-md-4 col-12">
+          <select id="branch" class="form-control" disabled>
+            <option value="">Select Branch</option>
+          </select>
+        </div>
+        <div class="form-group col-md-4 col-12">
+          <select id="year" class="form-control" disabled>
+            <option value="">Select Year</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Students Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+          <thead>
+            <tr>
+              <th>S.No</th><th>Room No</th><th>Student Name</th>
+              <th>Diet Qty</th><th>Price/Diet</th><th>Service</th><th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="invbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Totals + Payment -->
+      <div class="form-row mt-3">
+        <div class="form-group col-md-4 col-12">
+          <button class="btn btn-primary btn-block" id="btn-print">
+            <i class="fas fa-print"></i> Print Bill
+          </button>
+        </div>
+        <div class="form-group col-md-4 col-12">
+          <select id="paymode" class="form-control mb-2">
+            <option value="">Select Payment Mode</option>
+            <option value="Cash">Cash</option>
+            <option value="Online">Online</option>
+          </select>
+          <button class="btn btn-success btn-block" id="btn-pay">
+            <i class="fas fa-money-check-alt"></i> Pay
+          </button>
+        </div>
+        <div class="form-group col-md-4 col-12">
+          <div class="input-group mb-2">
+            <div class="input-group-prepend"><span class="input-group-text">Food Total</span></div>
+            <input type="number" id="ftotal" class="form-control" readonly>
+          </div>
+          <div class="input-group mb-2">
+            <div class="input-group-prepend"><span class="input-group-text">Service</span></div>
+            <input type="number" id="fsev" class="form-control" readonly>
+          </div>
+          <div class="input-group">
+            <div class="input-group-prepend"><span class="input-group-text">Grand Total</span></div>
+            <input type="number" id="fnet" class="form-control" readonly>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Toggle -->
+      <div class="mt-4">
+        <button class="btn btn-info btn-block" id="toggle-history">
+          <i class="fas fa-history"></i> View Transaction History
+        </button>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="mt-4" id="history-section" style="display:none;">
+        <h4><i class="fas fa-history"></i> Transaction History</h4>
+        <div class="table-responsive">
+          <table class="table table-bordered text-center">
+            <thead>
+              <tr>
+                <th>Date</th><th>Student</th><th>Room No</th>
+                <th>Course/Branch/Year</th><th>Amount</th><th>Mode</th>
+              </tr>
+            </thead>
+            <tbody id="history"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Success Popup -->
+<div id="success-popup">
+  <div class="popup-box">
+    <div class="checkmark"></div>
+    <h4 id="popup-message">Payment Successful!</h4>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script>
+// === Student Data ===
+const data = {
+  btech: {
+    CSE:{ "1st Year":[{name:"Amit",room:"101"},{name:"Rohit",room:"102"}], "2nd Year":[{name:"Rahul",room:"201"}] },
+    IT:{ "1st Year":[{name:"Sahil",room:"103"}], "2nd Year":[{name:"Ritika",room:"202"}] }
+  },
+  bca:{ "1st Year":[{name:"Ritika",room:"107"},{name:"Sahil",room:"108"}] },
+  mca:{ "1st Year":[{name:"Deepak",room:"109"}] },
+  bba:{ "1st Year":[{name:"Meera",room:"309"}] },
+  bcom:{ "1st Year":[{name:"Saurav",room:"213"}] }
+};
+let currentCourse="", currentBranch="";
+
+// === Dropdown Logic ===
+$('#course').change(function(){
+  currentCourse = $(this).val();
+  $('#branch').empty().append('<option value="">Select Branch</option>');
+  $('#year').empty().append('<option value="">Select Year</option>').prop('disabled',true);
+  $('#invbody').empty();
+  if(currentCourse==="btech"){
+    $('#branch').prop('disabled',false);
+    Object.keys(data.btech).forEach(b=>$('#branch').append(`<option value="${b}">${b}</option>`));
+  } else if(currentCourse){
+    $('#branch').prop('disabled',true);
+    Object.keys(data[currentCourse]).forEach(y=>$('#year').append(`<option value="${y}">${y}</option>`));
+    $('#year').prop('disabled',false);
+  }
+});
+$('#branch').change(function(){
+  currentBranch = $(this).val();
+  $('#year').empty().append('<option value="">Select Year</option>');
+  $('#invbody').empty();
+  if(currentBranch) {
+    Object.keys(data.btech[currentBranch]).forEach(y=>$('#year').append(`<option value="${y}">${y}</option>`));
+    $('#year').prop('disabled',false);
+  }
+});
+$('#year').change(function(){
+  const year = $(this).val();
+  $('#invbody').empty();
+  if(!year) return;
+  let students = [];
+  if(currentCourse==="btech") students = data.btech[currentBranch][year];
+  else students = data[currentCourse][year];
+  students.forEach((s,i)=>{
+    $('#invbody').append(`
+      <tr>
+        <td>${i+1}</td>
+        <td>${s.room}</td>
+        <td>${s.name}</td>
+        <td><input type="number" class="form-control qty" value="0" min="0" onchange="calculate(this)"></td>
+        <td><input type="number" class="form-control price" value="50" min="0" onchange="calculate(this)"></td>
+        <td><input type="number" class="form-control sev" value="10" min="0" onchange="calculate(this)"></td>
+        <td><input type="number" class="form-control total" readonly></td>
+      </tr>
+    `);
+  });
+  calculateTotal();
+});
+
+// === Calculations ===
+function calculate(input){
+  const row = $(input).closest('tr');
+  const qty = parseFloat(row.find('.qty').val())||0;
+  const price = parseFloat(row.find('.price').val())||0;
+  const sev = parseFloat(row.find('.sev').val())||0;
+  row.find('.total').val((qty*price+sev).toFixed(2));
+  calculateTotal();
+}
+function calculateTotal(){
+  let food=0, service=0;
+  $('#invbody tr').each(function(){
+    const qty = parseFloat($(this).find('.qty').val())||0;
+    const price = parseFloat($(this).find('.price').val())||0;
+    const sev = parseFloat($(this).find('.sev').val())||0;
+    food += qty*price; service += sev;
+  });
+  $('#ftotal').val(food.toFixed(2));
+  $('#fsev').val(service.toFixed(2));
+  $('#fnet').val((food+service).toFixed(2));
+}
+
+// === Payment & History ===
+$('#btn-pay').click(()=>{
+  const mode = $('#paymode').val();
+  const amount = $('#fnet').val();
+  if(!mode){ alert("Please select a payment mode."); return; }
+  if(amount<=0){ alert("Bill amount should be greater than 0."); return; }
+  const date = new Date().toLocaleString();
+  $('#invbody tr').each(function(){
+    const name = $(this).find('td:eq(2)').text();
+    const room = $(this).find('td:eq(1)').text();
+    const total = $(this).find('.total').val();
+    if(total>0){
+      $('#history').append(`
+        <tr>
+          <td>${date}</td>
+          <td>${name}</td>
+          <td>${room}</td>
+          <td>${currentCourse}</td>
+          <td>${total}</td>
+          <td>${mode}</td>
+        </tr>
+      `);
+    }
+  });
+  $('#popup-message').text(`Payment of ₹${amount} done successfully via ${mode}!`);
+  $('#success-popup').addClass('active');
+  setTimeout(()=>$('#success-popup').removeClass('active'),3000);
+});
+
+// === Toggle History ===
+$('#toggle-history').click(function(){
+  $('#history-section').toggle();
+  $(this).text($('#history-section').is(':visible') ? "Hide Transaction History" : "View Transaction History");
+});
+$('#btn-print').click(()=>window.print());
+$('#btn-dashboard').click(()=>window.location.href="dashboard.html");
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Staff Management</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Reset & body */
+  body {
+    margin:0; padding:0; font-family: Arial, sans-serif;
+    min-height: 100vh; display: flex; justify-content: center; align-items: center;
+    overflow: hidden; position: relative;
+  }
+
+  /* Animated Gradient Background */
+  body::before {
+    content:"";
+    position:absolute; top:0; left:0; right:0; bottom:0;
+    background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
+    background-size: 400% 400%;
+    animation: gradientBG 25s ease infinite;
+    z-index:-2;
+  }
+  @keyframes gradientBG {
+    0% { background-position:0% 50%; }
+    50% { background-position:100% 50%; }
+    100% { background-position:0% 50%; }
+  }
+
+  /* Floating icons */
+  .floating-icon {
+    position:absolute; font-size:2.5rem; color: rgba(255,255,255,0.2);
+    animation: floatIcon linear infinite;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .floating-icon:nth-child(1){ left: 10%; animation-duration:22s; }
+  .floating-icon:nth-child(2){ left: 30%; animation-duration:28s; }
+  .floating-icon:nth-child(3){ left: 50%; animation-duration:25s; }
+  .floating-icon:nth-child(4){ left: 70%; animation-duration:30s; }
+  .floating-icon:nth-child(5){ left: 85%; animation-duration:27s; }
+
+  @keyframes floatIcon {
+    0% { transform: translateY(120vh) rotate(0deg); opacity:0; }
+    15% { opacity:0.5; }
+    50% { opacity:1; }
+    85% { opacity:0.5; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity:0; }
+  }
+
+  /* Main Box */
+  .box {
+    position: relative; z-index:1;
+    background: rgba(255,255,255,0.95); padding: 40px;
+    border-radius: 25px; width: 400px; text-align:center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    animation: boxPulse 2s infinite alternate;
+  }
+  @keyframes boxPulse {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(5px); }
+  }
+
+  /* Title */
+  .box h1 {
+    font-size:28px; margin-bottom:30px; color:#222;
+    display:flex; justify-content:center; align-items:center; gap:10px;
+    animation: slideDown 1s ease forwards;
+  }
+  @keyframes slideDown {
+    from { transform: translateY(-20px); opacity:0; }
+    to { transform: translateY(0); opacity:1; }
+  }
+
+  /* Buttons */
+  .btn, .btn-dashboard {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; margin:15px 0; padding:15px; border:none;
+    border-radius:15px; font-size:16px; font-weight:bold; cursor:pointer;
+    text-decoration:none; color:white; box-shadow:0 5px 20px rgba(0,0,0,0.3);
+    transition:0.3s ease, transform 0.3s ease;
+    opacity:0; transform:translateX(-50px);
+    animation: slideIn 0.8s forwards;
+  }
+  .btn-dashboard { background:#17a2b8; }
+  .btn-dashboard:hover { background:#138496; transform:scale(1.05); box-shadow:0 8px 25px rgba(0,123,255,0.5); }
+  .btn { background:#007BFF; }
+  .btn:hover { background:#0056b3; transform:scale(1.05); box-shadow:0 8px 25px rgba(0,123,255,0.5); }
+  .logout { background:#dc3545; }
+  .logout:hover { background:#b02a37; transform:scale(1.05); }
+
+  /* Staggered animation */
+  .btn:nth-child(2){ animation-delay:0.2s; }
+  .btn:nth-child(3){ animation-delay:0.4s; }
+  .btn:nth-child(4){ animation-delay:0.6s; }
+  .btn-dashboard{ animation-delay:0.8s; }
+
+  @keyframes slideIn { to { opacity:1; transform:translateX(0); } }
+
+  /* ✅ Responsive Media Queries */
+  @media (max-width: 1024px) {   /* Tablets */
+    .box {
+      width: 70%;
+      padding: 30px;
+    }
+    .box h1 { font-size:24px; }
+    .btn, .btn-dashboard { font-size:15px; padding:13px; }
+  }
+
+  @media (max-width: 768px) {   /* Large Phones */
+    .box {
+      width: 85%;
+      padding: 25px;
+    }
+    .box h1 { font-size:22px; }
+    .btn, .btn-dashboard { font-size:14px; padding:12px; }
+  }
+
+  @media (max-width: 480px) {   /* Small Phones */
+    .box {
+      width: 95%;
+      padding: 20px;
+      border-radius:15px;
+    }
+    .box h1 { font-size:20px; flex-direction:column; gap:5px; }
+    .btn, .btn-dashboard {
+      font-size:13px;
+      padding:10px;
+      gap:6px;
+      flex-direction: column;   /* Icons on top */
+    }
+    .floating-icon { font-size:1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Icons -->
+<i class="fa-solid fa-briefcase floating-icon"></i>
+<i class="fa-solid fa-user-plus floating-icon"></i>
+<i class="fa-solid fa-clipboard-check floating-icon"></i>
+<i class="fa-solid fa-money-bill-wave floating-icon"></i>
+<i class="fa-solid fa-user-tie floating-icon"></i>
+
+<div class="box">
+  <h1><i class="fa-solid fa-users"></i> Staff Management</h1>
+  <a href="add-staff.html" class="btn"><i class="fa-solid fa-user-plus"></i> Add Staff</a>
+  <a href="view-staff.html" class="btn"><i class="fa-solid fa-users"></i> View Staff</a>
+  <a href="attendance.html" class="btn"><i class="fa-solid fa-clipboard-check"></i> Attendance</a>
+  <button class="btn-dashboard" onclick="goToDashboard()"><i class="fa-solid fa-house"></i> Go to Dashboard</button>
+</div>
+
+<script>
+function goToDashboard() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

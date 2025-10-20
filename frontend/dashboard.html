@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mess Administration Dashboard</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg-light: #f5f7fa;
+  --bg-dark: #121319;
+  --card-light: #ffffff;
+  --card-dark: #1e1e24;
+  --text-light: #111;
+  --text-dark: #eee;
+  --accent: #ff7043;
+  --transition: 0.3s;
+}
+
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+/* Rotating Gradient Background */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background-size: 400% 400%;
+  animation: gradientMove 30s ease infinite, gradientRotate 60s linear infinite;
+  transform-origin: center;
+}
+body.light::before {
+  background: linear-gradient(120deg, #fdfbfb, #ebedee, #f7f7f7);
+}
+body.dark::before {
+  background: linear-gradient(120deg, #0d0d12, #1b1b25, #222230);
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  25% {background-position: 50% 100%;}
+  50% {background-position: 100% 50%;}
+  75% {background-position: 50% 0%;}
+  100% {background-position: 0% 50%;}
+}
+@keyframes gradientRotate {
+  0% {transform: rotate(0deg);}
+  100% {transform: rotate(360deg);}
+}
+
+/* Floating Circles */
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  animation: float 30s infinite ease-in-out alternate;
+}
+.shape1 { width:200px; height:200px; top:10%; left:15%; }
+.shape2 { width:300px; height:300px; top:60%; left:70%; }
+.shape3 { width:150px; height:150px; top:35%; left:80%; }
+
+@keyframes float {
+  0% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-20px) rotate(45deg);}
+  100% {transform: translateY(0) rotate(0deg);}
+}
+
+/* Floating Polygons */
+.polygon {
+  position: absolute;
+  width: 120px; height: 120px;
+  background: rgba(255,255,255,0.02);
+  clip-path: polygon(50% 0%,100% 25%,75% 100%,25% 100%,0% 25%);
+  animation: floatPolygon 45s infinite alternate ease-in-out;
+}
+.polygon1 {top:20%; left:25%;}
+.polygon2 {top:65%; left:60%;}
+.polygon3 {top:40%; left:75%;}
+
+@keyframes floatPolygon {
+  0% {transform: translateY(0) rotate(0deg);}
+  50% {transform: translateY(-15px) rotate(20deg);}
+  100% {transform: translateY(0) rotate(0deg);}
+}
+
+/* Background Grid Lines */
+.lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: moveLines 60s linear infinite;
+  z-index: -2;
+}
+body.dark .lines {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+}
+@keyframes moveLines {
+  0% {background-position: 0 0, 0 0;}
+  100% {background-position: 80px 80px, -80px -80px;}
+}
+
+/* Dark Mode Toggle */
+.dark-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dark-toggle:hover { transform: scale(1.1); }
+
+/* Messages */
+.message {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  display: none;
+  text-shadow: 0 0 10px var(--accent);
+  color: #fff;
+}
+body.light .message { color: var(--accent); text-shadow: none; }
+.fade { animation: fadeIn 1s forwards; }
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translate(-50%, -45%);}
+  to {opacity: 1; transform: translate(-50%, -50%);}
+}
+
+/* Main Container */
+.container {
+  display: block;
+  max-width: 1000px;
+  width: 90%;
+  text-align: center;
+  padding: 2rem;
+  z-index: 1;
+}
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+body.dark h1 { color: #fff; }
+p {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+  color: #555;
+}
+body.dark p { color: #ddd; }
+
+/* Cards / Buttons */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+}
+.card-btn {
+  background-color: var(--card-light);
+  color: var(--text-light);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  box-shadow: 8px 8px 15px rgba(0,0,0,0.15), -8px -8px 15px #fff;
+}
+body.dark .card-btn {
+  background-color: var(--card-dark);
+  color: var(--text-dark);
+  box-shadow: 8px 8px 15px rgba(0,0,0,0.6), -8px -8px 15px #2c2c2c;
+}
+.card-btn i {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s;
+}
+.card-btn:hover i {
+  animation: bounce 0.6s ease infinite, glow 1s ease infinite alternate;
+}
+@keyframes bounce {
+  0%, 100% {transform: translateY(0);}
+  50% {transform: translateY(-6px);}
+}
+@keyframes glow {
+  0% {color: inherit; text-shadow: none;}
+  100% {text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent); color: var(--accent);}
+}
+.card-btn:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 12px 12px 20px rgba(0,0,0,0.15), -12px -12px 20px #fff;
+}
+body.dark .card-btn:hover {
+  box-shadow: 12px 12px 20px rgba(0,0,0,0.6), -12px -12px 20px #fff;
+}
+
+/* Logout */
+.logout {
+  margin-top: 2rem;
+  background: var(--accent);
+  color: #fff;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.logout:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width:600px) {
+  h1 {font-size: 1.5rem;}
+  p {font-size: 1rem;}
+  .card-btn {padding: 1rem;}
+}
+</style>
+</head>
+
+<body>
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+<div class="shape shape3"></div>
+<div class="polygon polygon1"></div>
+<div class="polygon polygon2"></div>
+<div class="polygon polygon3"></div>
+<div class="lines"></div>
+
+<button class="dark-toggle" id="themeToggle">🌗 Toggle Mode</button>
+
+<div class="container">
+  <h1><i class="fa-solid fa-utensils"></i> Mess Administration</h1>
+  <p>Manage all mess-related activities efficiently</p>
+  
+  <div class="buttons">
+    <div class="card-btn" onclick="goTo('mess.html')"><i class="fa-solid fa-receipt"></i> Mess Bill</div>
+    <div class="card-btn" onclick="goTo('staff.html')"><i class="fa-solid fa-users"></i> Staff Management</div>
+    <div class="card-btn" onclick="goTo('salary.html')"><i class="fa-solid fa-money-bill-wave"></i> Staff Salary</div>
+    <div class="card-btn" onclick="goTo('students.html')"><i class="fa-solid fa-user-graduate"></i> Students</div>
+    <div class="card-btn" onclick="goTo('inventory.html')"><i class="fa-solid fa-boxes-stacked"></i> Inventory</div>
+    <div class="card-btn" onclick="goTo('payment.html')"><i class="fa-solid fa-credit-card"></i> Payments</div>
+    <div class="card-btn" onclick="goTo('menu.html')"><i class="fa-solid fa-bowl-rice"></i> Menu Planning</div>
+    <div class="card-btn" onclick="goTo('feedback.html')"><i class="fa-solid fa-comments"></i> Feedback</div>
+  </div>
+
+  <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<div class="message fade">🌟 Welcome Back Admin! 🌟</div>
+
+<script>
+const toggle = document.getElementById('themeToggle');
+const body = document.body;
+
+function goTo(page) {
+  window.location.href = page;
+}
+
+function logout() {
+  alert('Logging out...');
+  window.location.href = 'index.html';
+}
+
+// Theme Persistence
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme) {
+  body.classList.add(savedTheme);
+} else {
+  body.classList.add(window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+}
+
+toggle.addEventListener('click', () => {
+  body.classList.toggle('dark');
+  body.classList.toggle('light');
+  localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+});
+
+// Welcome Animation
+window.addEventListener('load', () => {
+  const msg = document.querySelector('.message');
+  msg.style.display = 'block';
+  msg.classList.add('fade');
+  setTimeout(() => msg.style.display = 'none', 3000);
+});
+</script>
+</body>
+</html>

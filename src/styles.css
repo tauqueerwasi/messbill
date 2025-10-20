@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small helpers */
+body { @apply bg-gray-50 text-gray-900 }
+.bg-primary { background-color: theme('colors.primary') }
+
+/* Dashboard visual helpers inspired by original static template */
+.gradient-bg {
+	background: linear-gradient(120deg,#fdfbfb,#ebedee,#f7f7f7);
+}
+
+.dark .gradient-bg {
+	background: linear-gradient(120deg,#0d0d12,#1b1b25,#222230);
+}
+
+.shape { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.03); }
+
+.card-btn { transition: transform .25s, box-shadow .25s }
+.card-btn:hover { transform: translateY(-6px) scale(1.02) }

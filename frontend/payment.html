@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Payments Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
+
+    body {
+  background: url("pic3.jpg") no-repeat center center/cover;
+  position: relative;
+}
+
+    body::before {
+      content: "";
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); z-index: 0;
+    }
+
+    /* floating money */
+    .money {
+      position: absolute; color: #00ff88; font-size: 24px;
+      animation: float 8s linear infinite; z-index: 1; opacity: 0.7;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.9); padding: 40px;
+      border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      text-align: center; width: 90%; max-width: 500px;
+      animation: fadeInBox 1s ease-in-out;
+    }
+    @keyframes fadeInBox { from { opacity: 0; transform: scale(0.8);} to { opacity: 1; transform: scale(1);} }
+
+    .box h1 { margin-bottom: 25px; font-size: 28px; font-weight: bold; color: #007bff; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; margin: 12px 0; padding: 14px;
+      border: none; border-radius: 8px; font-size: 16px;
+      cursor: pointer; background: linear-gradient(45deg, #007BFF, #00C6FF);
+      color: white; font-weight: bold; transition: 0.3s;
+    }
+    .btn:hover { background: linear-gradient(45deg, #0056b3, #0096c7); transform: scale(1.05); }
+
+    .section-title { margin-top: 25px; font-weight: bold; color: #333; font-size: 18px; }
+
+    /* Popup Modal */
+    .modal {
+      display: none; position: fixed; z-index: 1000;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8); justify-content: center; align-items: center;
+    }
+    .modal-content {
+      background: white; padding: 25px; border-radius: 12px;
+      text-align: center; max-width: 400px; width: 90%;
+      position: relative; animation: popup 0.4s ease-in-out;
+    }
+    @keyframes popup { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-content img { width: 220px; height: 220px; margin: 10px 0; }
+    .close { position: absolute; top: 10px; right: 15px; font-size: 22px; cursor: pointer; color: #333; }
+
+    /* Stake-style Toast */
+    .toast {
+      position: fixed; bottom: 30px; right: 20px;
+      background: #1c1c1c; border-radius: 16px; padding: 25px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      width: 280px; text-align: center; color: white;
+      opacity: 0; transform: translateY(150px) scale(0.9);
+      z-index: 2000;
+      transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    .loader {
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top: 4px solid #00ff88;
+      border-radius: 50%;
+      width: 70px; height: 70px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 15px;
+    }
+    @keyframes spin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
+
+    .checkmark {
+      width: 70px; height: 70px; border-radius: 50%;
+      display: flex; justify-content: center; align-items: center;
+      margin: 0 auto 15px; background: #28a745; position: relative;
+      animation: pop 0.4s ease forwards;
+    }
+    .checkmark i {
+      color: white; font-size: 36px; opacity: 0;
+      animation: fadeInCheck 0.4s ease 0.3s forwards;
+    }
+    @keyframes pop { 0% { transform: scale(0.5); opacity: 0; } 80% { transform: scale(1.2); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes fadeInCheck { from { opacity: 0; transform: scale(0.5);} to { opacity: 1; transform: scale(1);} }
+
+    .toast h3 { margin: 0; font-size: 18px; font-weight: bold; }
+    .toast p { margin-top: 6px; font-size: 14px; color: #bbb; }
+  </style>
+</head>
+<body>
+  <!-- Floating money -->
+  <span class="money" style="left:10%; animation-delay:0s;">💸</span>
+  <span class="money" style="left:30%; animation-delay:2s;">₹</span>
+  <span class="money" style="left:50%; animation-delay:4s;">💰</span>
+  <span class="money" style="left:70%; animation-delay:6s;">💸</span>
+  <span class="money" style="left:90%; animation-delay:3s;">₹</span>
+
+  <div class="container">
+    <div class="box">
+      <h1><i class="fa-solid fa-building-columns"></i> College Hostel Payments</h1>
+
+      <button class="btn" onclick="openModal('qr')"><i class="fa-solid fa-qrcode"></i> Pay via QR Code</button>
+      <button class="btn" onclick="openModal('bank')"><i class="fa-solid fa-university"></i> Hostel Bank Details</button>
+
+      <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Transaction History</div>
+      <button class="btn" onclick="openModal('mess')"><i class="fa-solid fa-utensils"></i> Mess Bill Payments</button>
+      <button class="btn" onclick="openModal('bank_history')"><i class="fa-solid fa-money-check-dollar"></i> Bank Transactions</button>
+
+      <div class="section-title"><i class="fa-solid fa-arrow-left"></i> Navigation</div>
+      <button class="btn" onclick="goDashboard()"><i class="fa-solid fa-house"></i> Back to Dashboard</button>
+    </div>
+  </div>
+
+  <!-- QR Popup -->
+  <div id="qrModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('qr')">&times;</span>
+      <h2><i class="fa-solid fa-qrcode"></i> Scan QR to Pay</h2>
+      <img src="pic2.jpg" alt="QR Code">
+      <button class="btn" onclick="paymentDone()">✅ Confirm Payment</button>
+    </div>
+  </div>
+
+  <!-- Bank Popup -->
+  <div id="bankModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('bank')">&times;</span>
+      <h2><i class="fa-solid fa-university"></i> Hostel Bank Details</h2>
+      <p><b>Bank:</b> State Bank of India</p>
+      <p><b>Account No:</b> 1234567890</p>
+      <p><b>IFSC:</b> SBIN0001234</p>
+      <button class="btn" onclick="paymentDone()">✅ Confirm Payment</button>
+    </div>
+  </div>
+
+  <!-- Mess History -->
+  <div id="messModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('mess')">&times;</span>
+      <h2><i class="fa-solid fa-utensils"></i> Mess Bill Payments</h2>
+      <p>✅ ₹2500 paid on 01-Sep-2025</p>
+      <p>✅ ₹2400 paid on 01-Aug-2025</p>
+    </div>
+  </div>
+
+  <!-- Bank History -->
+  <div id="bank_historyModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('bank_history')">&times;</span>
+      <h2><i class="fa-solid fa-money-check-dollar"></i> Bank Transactions</h2>
+      <p>💳 ₹2500 debited on 01-Sep-2025</p>
+      <p>💳 ₹2400 debited on 01-Aug-2025</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="paymentToast" class="toast">
+    <div id="toastContent"></div>
+    <h3 id="toastTitle">Processing Payment...</h3>
+    <p id="toastMsg">Please wait</p>
+  </div>
+
+  <script>
+    function openModal(type) {
+      document.getElementById(type + "Modal").style.display = "flex";
+    }
+    function closeModal(type) {
+      document.getElementById(type + "Modal").style.display = "none";
+    }
+    function closeAllModals() {
+      document.querySelectorAll(".modal").forEach(m => m.style.display = "none");
+    }
+    function goDashboard() {
+      window.location.href = "dashboard.html";
+    }
+
+    function paymentDone() {
+      closeAllModals();
+
+      const toast = document.getElementById("paymentToast");
+      const content = document.getElementById("toastContent");
+      const title = document.getElementById("toastTitle");
+      const msg = document.getElementById("toastMsg");
+
+      // Show loader
+      content.innerHTML = '<div class="loader"></div>';
+      title.innerText = "Processing Payment...";
+      msg.innerText = "Please wait";
+      toast.classList.add("show");
+
+      // After 3 sec -> success
+      setTimeout(() => {
+        content.innerHTML = '<div class="checkmark"><i class="fa-solid fa-check"></i></div>';
+        title.innerText = "Payment Successful!";
+        msg.innerText = "Your transaction has been completed.";
+      }, 3000);
+
+      // After 6 sec -> hide
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 6000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Mess Dashboard</title>
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  /* Full-page background with gradient overlay */
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow: hidden;
+  }
+
+  body {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Center menu box */
+  .menu-box {
+    position: relative;
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 1.5s ease-in-out;
+  }
+
+  .menu-box h1 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2em;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+  }
+
+  /* Button grid */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  .menu-grid button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    background: #ff8c00;
+    color: white;
+  }
+
+  .menu-grid button:hover {
+    transform: translateY(-5px);
+    background: #e67e22;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .dashboard-btn {
+    background: #007bff;
+  }
+
+  .dashboard-btn:hover {
+    background: #0056b3;
+  }
+
+  /* Fade-in animation */
+  @keyframes fadeIn {
+    0% {opacity:0; transform: translateY(-20px);}
+    100% {opacity:1; transform: translateY(0);}
+  }
+
+  /* Responsive text */
+  @media(max-width:600px){
+    .menu-box h1 { font-size: 1.5em; }
+    .menu-grid button { font-size: 14px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="menu-box" id="menuBox">
+  <h1><i class="fa-solid fa-utensils"></i> College Mess Menu</h1>
+  <div class="menu-grid">
+    <button onclick="redirect('morning.html')"><i class="fa-solid fa-mug-saucer"></i> Morning Breakfast</button>
+    <button onclick="redirect('lunch.html')"><i class="fa-solid fa-bowl-rice"></i> Lunch</button>
+    <button onclick="redirect('snacks.html')"><i class="fa-solid fa-cookie-bite"></i> Snacks</button>
+    <button onclick="redirect('dinner.html')"><i class="fa-solid fa-drumstick-bite"></i> Dinner</button>
+    <button onclick="redirect('weekly.html')"><i class="fa-solid fa-calendar-days"></i> Weekly Changes</button>
+    <button class="dashboard-btn" onclick="goDashboard('dashboard.html')"><i class="fa-solid fa-house"></i> Go to Dashboard</button>
+  </div>
+</div>
+
+<script>
+  function redirect(page) {
+    // Navigate to page
+    window.location.href = page;
+  }
+
+  function goDashboard(page) {
+    window.location.href = page;
+  }
+</script>
+
+</body>
+</html>

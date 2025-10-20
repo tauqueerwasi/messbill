@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Salary - Hostel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  body {
+    margin: 0; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    font-family: Arial, sans-serif; position: relative;
+    background: #1e1e1e;
+    overflow: hidden;
+  }
+
+  /* Floating money icons */
+  .floating-icon {
+    position: absolute;
+    font-size: 2rem;
+    color: rgba(255, 215, 0, 0.5);
+    animation: float 10s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes float {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    20%  { opacity: 1; }
+    80%  { opacity: 1; }
+    100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    width: 400px; max-width: 95%;
+    text-align:center; border-radius:20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  h1 { 
+    margin-bottom:20px; color:#333; 
+    display:flex; justify-content:center; align-items:center; gap:10px; 
+    font-size: 24px;
+  }
+
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin:10px 0; padding:14px;
+    border:none; border-radius:12px;
+    font-size:16px; font-weight:bold;
+    cursor:pointer; color:white; width:100%;
+    transition:0.4s; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  }
+
+  .btn i { font-size:1.2rem; }
+  .btn:hover { transform: scale(1.05) translateY(-2px); box-shadow:0 8px 20px rgba(0,0,0,0.4); }
+
+  .executive { background:#3f51b5; }
+  .messstaff { background:#4caf50; }
+  .cleaner { background:#f44336; }
+  .security { background:#ff9800; }
+  .maintenance { background:#009688; }
+  .back { background:#9E9E9E; }
+
+  /* 📱 Responsive Design */
+  @media (max-width: 1024px) {
+    .container { width: 80%; padding: 25px; }
+    h1 { font-size: 22px; }
+    .btn { font-size: 15px; padding: 12px; }
+  }
+
+  @media (max-width: 768px) {
+    .container { width: 90%; padding: 20px; border-radius:15px; }
+    h1 { font-size: 20px; }
+    .btn { font-size: 14px; padding: 11px; }
+    .floating-icon { font-size: 1.6rem; }
+  }
+
+  @media (max-width: 576px) {
+    body { align-items: flex-start; padding-top: 20px; }
+    .container { width: 95%; padding: 15px; border-radius:12px; }
+    h1 { font-size: 18px; gap: 6px; }
+    .btn { font-size: 13px; padding: 10px; margin: 8px 0; }
+    .btn i { font-size: 1rem; }
+    .floating-icon { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Money Icons -->
+<i class="fa-solid fa-coins floating-icon" style="left:10%; animation-delay:0s;"></i>
+<i class="fa-solid fa-indian-rupee-sign floating-icon" style="left:25%; animation-delay:2s;"></i>
+<i class="fa-solid fa-sack-dollar floating-icon" style="left:45%; animation-delay:4s;"></i>
+<i class="fa-solid fa-piggy-bank floating-icon" style="left:65%; animation-delay:1s;"></i>
+<i class="fa-solid fa-money-bill-trend-up floating-icon" style="left:80%; animation-delay:3s;"></i>
+
+<div class="container">
+  <h1><i class="fa-solid fa-money-bill-wave"></i> Staff Salary</h1>
+  <button class="btn executive"><i class="fa-solid fa-user-tie"></i> Executive Post</button>
+  <button class="btn messstaff"><i class="fa-solid fa-utensils"></i> Mess Staff</button>
+  <button class="btn cleaner"><i class="fa-solid fa-broom"></i> Cleaner</button>
+  <button class="btn security"><i class="fa-solid fa-shield-halved"></i> Security Staff</button>
+  <button class="btn maintenance"><i class="fa-solid fa-tools"></i> Maintenance</button>
+  <button class="btn back" onclick="location.href='dashboard.html'"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
+</div>
+
+</body>
+</html>
